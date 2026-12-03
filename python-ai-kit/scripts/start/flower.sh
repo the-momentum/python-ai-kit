@@ -1,5 +1,6 @@
 #!/bin/bash
-set -e -x
+set +x
+set -e
 
 CELERY_BROKER_URL=$(grep '^CELERY_BROKER_URL=' ./config/.env | cut -d '=' -f2- | tr -d '"')
 
