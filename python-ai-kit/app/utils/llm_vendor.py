@@ -11,29 +11,30 @@ def set_api_key_for_vendor(vendor: str, api_key: str | None) -> None:
     if api_key is None:
         return
 
-    # Map vendors to their environment variable names
+    # Map vendors to their environment variable names expected by pydantic-ai
     env_var_map = {
         "openai": "OPENAI_API_KEY",
         "anthropic": "ANTHROPIC_API_KEY",
         "google": "GOOGLE_API_KEY",
         "groq": "GROQ_API_KEY",
         "mistral": "MISTRAL_API_KEY",
-        "cohere": "COHERE_API_KEY",
-        "bedrock": "AWS_ACCESS_KEY_ID",  # Bedrock uses AWS credentials
-        "huggingface": "HUGGINGFACE_API_KEY",
-        # OpenAI-compatible providers
-        "deepseek": "OPENAI_API_KEY",
-        "grok": "OPENAI_API_KEY",
-        "ollama": "OPENAI_API_KEY",  # Ollama doesn't need API key
-        "openrouter": "OPENAI_API_KEY",
-        "vercel": "OPENAI_API_KEY",
-        "perplexity": "OPENAI_API_KEY",
-        "fireworks": "OPENAI_API_KEY",
-        "together": "OPENAI_API_KEY",
-        "azure": "OPENAI_API_KEY",
-        "heroku": "OPENAI_API_KEY",
-        "github": "OPENAI_API_KEY",
-        "cerebras": "OPENAI_API_KEY",
+        "cohere": "CO_API_KEY",
+        "bedrock": "AWS_BEARER_TOKEN_BEDROCK",
+        "huggingface": "HF_TOKEN",
+        # OpenAI-compatible and additional providers
+        "deepseek": "DEEPSEEK_API_KEY",
+        "grok": "XAI_API_KEY",
+        "xai": "XAI_API_KEY",
+        "ollama": "OLLAMA_API_KEY",
+        "openrouter": "OPENROUTER_API_KEY",
+        "vercel": "VERCEL_AI_GATEWAY_API_KEY",
+        "perplexity": "PERPLEXITY_API_KEY",
+        "fireworks": "FIREWORKS_API_KEY",
+        "together": "TOGETHER_API_KEY",
+        "azure": "AZURE_OPENAI_API_KEY",
+        "heroku": "HEROKU_INFERENCE_KEY",
+        "github": "GITHUB_API_KEY",
+        "cerebras": "CEREBRAS_API_KEY",
         "litellm": "OPENAI_API_KEY",
     }
 
